@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ramadan Dodge - A fun fasting-themed game where you dodge falling food during Ramadan!">
+  <title>Ramadan Dodge 🌙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <div class="moon-glow"></div>
+      <div class="stars-bg" id="stars-start"></div>
+      <h1 class="game-title">🌙 Ramadan Dodge</h1>
+      <p class="game-subtitle">Live through Ramadan! Fast during the day, eat at Suhoor &amp; Iftar.</p>
+      <div class="instructions">
+        <div class="key-hint"><span class="key">←</span> <span class="key">→</span></div>
+        <p>Use arrow keys to move</p>
+      </div>
+      <div class="rules-box">
+        <div class="rule"><span class="rule-icon">☀️</span> <strong>Fasting (Day)</strong> — Dodge the food!</div>
+        <div class="rule"><span class="rule-icon">🌅</span> <strong>Iftar / Suhoor</strong> — Eat to restore health!</div>
+      </div>
+      <button id="start-btn" class="btn-glow">Start Fasting</button>
+      <div class="difficulty-select">
+        <label>Difficulty:</label>
+        <button class="diff-btn active" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="medium">Medium</button>
+        <button class="diff-btn" data-diff="hard">Hard</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="stars-bg" id="stars-game"></div>
+      <div id="hud">
+        <div class="hud-left">
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="score-display">0</span>
+          </div>
+          <div class="hud-item hud-family">
+            <span class="hud-label">Family</span>
+            <span class="hud-value" id="bride-display">🤍🤍🤍</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div id="period-banner" class="period-banner fasting">
+            <span id="period-icon">☀️</span>
+            <span id="period-text">Fasting</span>
+            <div id="period-timer-bar"><div id="period-timer-fill"></div></div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-item">
+            <span class="hud-label">Children</span>
+            <span class="hud-value" id="children-display">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Level</span>
+            <span class="hud-value" id="level-display">1</span>
+          </div>
+        </div>
+      </div>
+      <!-- Health Bar -->
+      <div id="health-bar-container">
+        <div id="health-bar-label">❤️ Health</div>
+        <div id="health-bar-track">
+          <div id="health-bar-fill"></div>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+      <div id="pause-overlay" class="overlay hidden">
+        <h2>⏸️ Paused</h2>
+        <button id="resume-btn" class="btn-glow">Resume</button>
+      </div>
+      <!-- Period transition overlay -->
+      <div id="period-transition" class="period-transition hidden">
+        <span id="transition-emoji"></span>
+        <span id="transition-text"></span>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+      <div class="stars-bg" id="stars-over"></div>
+      <h1 class="gameover-title">Fast Broken! 😅</h1>
+      <p class="gameover-sub">Your health ran out!</p>
+      <div class="final-score-box">
+        <span class="final-label">Final Score</span>
+        <span class="final-score" id="final-score">0</span>
+      </div>
+      <div class="final-score-box">
+        <span class="final-label">High Score</span>
+        <span class="final-score" id="high-score">0</span>
+      </div>
+      <button id="restart-btn" class="btn-glow">Try Again</button>
+      <button id="menu-btn" class="btn-outline">Main Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
